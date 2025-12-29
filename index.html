@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pastry Journey - Yerian</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-cream: #FFF5EE;
+            --color-gold: #FFD89B;
+            --color-rose-light: #FFE5E5;
+            --color-rose: #F4A6A6;
+            --color-rose-dark: #E89999;
+            --color-text: #5C3D2E;
+            --color-accent: #D4967D;
+            --color-white: #FFFFFF;
+            --shadow: 0 4px 15px rgba(244, 166, 166, 0.2);
+            --shadow-hover: 0 8px 25px rgba(244, 166, 166, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF5EE 100%);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* PAGE STYLES */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: var(--color-white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            color: var(--color-rose-dark);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(244, 166, 166, 0.1);
+        }
+
+        .header p {
+            color: var(--color-accent);
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .header .subtitle {
+            color: var(--color-rose);
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* PANEL / SCENE */
+        .panel {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--color-rose);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .panel-title {
+            color: var(--color-rose-dark);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 10px;
+        }
+
+        .panel-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            margin: 15px auto;
+            display: block;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .panel-image:hover {
+            transform: scale(1.02);
+        }
+
+        .panel-text {
+            text-align: center;
+            color: var(--color-text);
+            font-size: 1.05em;
+            font-weight: 600;
+            margin: 15px 0;
+            min-height: 30px;
+            line-height: 1.6;
+        }
+
+        .panel-caption {
+            text-align: center;
+            color: var(--color-accent);
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* NAVIGATION */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--color-rose), var(--color-rose-dark));
+            color: var(--color-white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .nav-button:active {
+            transform: translateY(0);
+        }
+
+        /* PAGE INDICATOR */
+        .page-indicator {
+            text-align: center;
+            color: var(--color-accent);
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* HIGHLIGHT - PRESENT PERFECT */
+        .highlight {
+            background-color: rgba(244, 166, 166, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--color-rose-dark);
+        }
+
+        /* EMOTIONAL BACKGROUNDS */
+        .nervous {
+            background: linear-gradient(135deg, rgba(255, 229, 229, 0.3), rgba(255, 221, 200, 0.2));
+        }
+
+        .learning {
+            background: linear-gradient(135deg, rgba(255, 216, 155, 0.2), rgba(255, 229, 229, 0.1));
+        }
+
+        .disaster {
+            background: linear-gradient(135deg, rgba(244, 166, 166, 0.2), rgba(255, 155, 155, 0.15));
+        }
+
+        .recovery {
+            background: linear-gradient(135deg, rgba(255, 229, 229, 0.1), rgba(255, 216, 155, 0.2));
+        }
+
+        .triumph {
+            background: linear-gradient(135deg, rgba(255, 221, 200, 0.2), rgba(255, 216, 155, 0.3));
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .panel {
+                padding: 15px;
+                border: 2px solid var(--color-rose);
+            }
+
+            .panel-title {
+                font-size: 1.3em;
+            }
+
+            .panel-text {
+                font-size: 1em;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .nav-button {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- PAGE 1: COVER -->
+        <div class="page active" id="page1">
+            <div class="header">
+                <h1>🧁 My Pastry Journey</h1>
+                <p>The Story of Yerian</p>
+                <div class="subtitle">From Fear to Confidence</div>
+            </div>
+
+            <div class="panel learning">
+                <div class="panel-title">✨ A Story of Courage</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/ab67e78c-b7c2-4e85-aa97-0884baee1031.png" alt="Yerian nervous" class="panel-image">
+                <div class="panel-text">It began with fear...</div>
+                <div class="panel-text">But it became confidence</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="nextPage()">Start the Story →</button>
+            </div>
+            <div class="page-indicator">Page 1 of 7</div>
+        </div>
+
+        <!-- PAGE 2: THE BEGINNING -->
+        <div class="page" id="page2">
+            <div class="header">
+                <h1>😟 The Beginning</h1>
+                <p>A Brave Decision</p>
+            </div>
+
+            <div class="panel nervous">
+                <div class="panel-title">I Have Always Been Nervous</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/d4ba7c84-a269-4737-a0ce-a64eb35909e0.png" alt="Yerian learning" class="panel-image">
+                <div class="panel-text">My parents <span class="highlight">have proposed</span> a challenge to me:</div>
+                <div class="panel-text"><span class="highlight">Pastry classes</span></div>
+                <div class="panel-caption">To overcome my fears, we decided to face them together.</div>
+            </div>
+
+            <div class="panel learning">
+                <div class="panel-text">For several months, everything <span class="highlight">has gone</span> well...</div>
+                <div class="panel-caption">Until the days that changed everything arrived</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="prevPage()">← Back</button>
+                <button class="nav-button" onclick="nextPage()">First Disaster →</button>
+            </div>
+            <div class="page-indicator">Page 2 of 7</div>
+        </div>
+
+        <!-- PAGE 3: PICARONES -->
+        <div class="page" id="page3">
+            <div class="header">
+                <h1>⚠️ First Disaster</h1>
+                <p>The Picarones</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">My First Time Frying</div>
+                <div class="panel-text">It was the first time I <span class="highlight">have ever made</span> picarones</div>
+                <div class="panel-caption">My friend and I were frying them in hot oil.</div>
+            </div>
+
+            <div class="panel disaster">
+                <div class="panel-title">⚡ CHAOS!</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/170adbc2-873a-4de6-be1a-6a9b7b282744.png" alt="Picarones chaos" class="panel-image">
+                <div class="panel-text">The oil <span class="highlight">has exploded</span> when a pot of water fell into the pan.</div>
+                <div class="panel-text">EVERYONE WAS SCREAMING!</div>
+                <div class="panel-caption">Hot oil splashed on students, teachers... everyone.</div>
+            </div>
+
+            <div class="panel recovery">
+                <div class="panel-title">💪 A Hero</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/f04b8895-0e47-4d25-9e78-f17c015d0a76.png" alt="Friend saves" class="panel-image">
+                <div class="panel-text">My friend <span class="highlight">has grabbed</span> the burning lid with courage.</div>
+                <div class="panel-text">Little by little, the oil stopped splashing.</div>
+                <div class="panel-caption">Her quick action controlled the situation.</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="prevPage()">← Back</button>
+                <button class="nav-button" onclick="nextPage()">Second Disaster →</button>
+            </div>
+            <div class="page-indicator">Page 3 of 7</div>
+        </div>
+
+        <!-- PAGE 4: LEARNING CONTINUES -->
+        <div class="page" id="page4">
+            <div class="header">
+                <h1>🎂 Fourth Month</h1>
+                <p>Cheesecake</p>
+            </div>
+
+            <div class="panel learning">
+                <div class="panel-title">Advancing in Pastry Class</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/89df3909-2641-4c5f-a352-9a922cbb3b37.png" alt="Making cheesecake" class="panel-image">
+                <div class="panel-text">We <span class="highlight">have reached</span> the <span class="highlight">fourth month</span></div>
+                <div class="panel-text">Today: Making cheesecake with an electric mixer</div>
+                <div class="panel-caption">Everything seemed normal at first...</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="prevPage()">← Back</button>
+                <button class="nav-button" onclick="nextPage()">The Disaster →</button>
+            </div>
+            <div class="page-indicator">Page 4 of 7</div>
+        </div>
+
+        <!-- PAGE 5: MIXER DISASTER -->
+        <div class="page" id="page5">
+            <div class="header">
+                <h1>💥 Second Disaster</h1>
+                <p>The Uncontrolled Mixer</p>
+            </div>
+
+            <div class="panel disaster">
+                <div class="panel-title">⚡ DISASTER!</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/0421ed91-0fd6-4557-8f9a-47362e516117.png" alt="Mixer out of control" class="panel-image">
+                <div class="panel-text">The mixer <span class="highlight">has started</span> to malfunction...</div>
+                <div class="panel-text">It <span class="highlight">has accelerated</span> faster and faster...</div>
+                <div class="panel-caption">The bowl flew off. Cheesecake batter went EVERYWHERE.</div>
+            </div>
+
+            <div class="panel disaster">
+                <div class="panel-title">🌊 Batter Everywhere</div>
+                <div class="panel-text">On the walls, floor, clothes, hair...</div>
+                <div class="panel-text">Even the professor was covered!</div>
+                <div class="panel-caption">It was chaotic, messy, and quite dangerous.</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="prevPage()">← Back</button>
+                <button class="nav-button" onclick="nextPage()">The Lesson →</button>
+            </div>
+            <div class="page-indicator">Page 5 of 7</div>
+        </div>
+
+        <!-- PAGE 6: REFLECTION -->
+        <div class="page" id="page6">
+            <div class="header">
+                <h1>🌟 What I Have Learned</h1>
+                <p>After Everything</p>
+            </div>
+
+            <div class="panel triumph">
+                <div class="panel-title">I Have Grown</div>
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/9b713329-9792-4b3e-b00e-eb1577a697b6.png" alt="Yerian confident" class="panel-image">
+                <div class="panel-text"><span class="highlight">Two disasters, but not two failures.</span></div>
+                <div class="panel-text">I <span class="highlight">have learned</span> that fears don't define our future.</div>
+            </div>
+
+            <div class="panel recovery">
+                <div class="panel-title">My Transformation</div>
+                <div class="panel-text">✓ I <span class="highlight">have begun</span> with fear and nervousness</div>
+                <div class="panel-text">✓ I <span class="highlight">have faced</span> unexpected disasters</div>
+                <div class="panel-text">✓ I <span class="highlight">have moved forward</span> after each fall</div>
+                <div class="panel-text">✓ I <span class="highlight">have discovered</span> confidence in my reactions</div>
+                <div class="panel-caption">Pastry class has taught me about life.</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="prevPage()">← Back</button>
+                <button class="nav-button" onclick="nextPage()">Final Reflection →</button>
+            </div>
+            <div class="page-indicator">Page 6 of 7</div>
+        </div>
+
+        <!-- PAGE 7: FINAL REFLECTION -->
+        <div class="page" id="page7">
+            <div class="header">
+                <h1>💖 My Story</h1>
+                <p>Yerian, Age 17</p>
+            </div>
+
+            <div class="panel triumph">
+                <div class="panel-title">✨ Conclusion</div>
+                <div class="panel-text">My parents were right.</div>
+                <div class="panel-text">Pastry classes <span class="highlight">have not only taught</span> me how to bake and fry...</div>
+            </div>
+
+            <div class="panel learning">
+                <div class="panel-title">They Have Taught Me How to Live</div>
+                <div class="panel-text">• <span class="highlight">Courage:</span> I have learned to face the unknown</div>
+                <div class="panel-text">• <span class="highlight">Resilience:</span> I have learned to get back up after falls</div>
+                <div class="panel-text">• <span class="highlight">Confidence:</span> I have learned to believe in myself</div>
+                <div class="panel-text">• <span class="highlight">Friendship:</span> I have learned who helps me in chaos</div>
+                <div class="panel-caption">From fears to empowerment. That is my story.</div>
+            </div>
+
+            <div class="panel triumph">
+                <div class="panel-title">🌸 Today</div>
+                <div class="panel-text">I am no longer the scared and nervous girl from the beginning.</div>
+                <div class="panel-text">Now I am someone who <span class="highlight">dares to try.</span></div>
+                <div class="panel-caption">And that makes all the difference. 💖</div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" onclick="prevPage()">← Back</button>
+                <button class="nav-button" onclick="goToPage(1)">← Go to Start</button>
+            </div>
+            <div class="page-indicator">Page 7 of 7</div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 7;
+
+        function showPage(pageNumber) {
+            // Hide all pages
+            for (let i = 1; i <= totalPages; i++) {
+                document.getElementById(`page${i}`).classList.remove('active');
+            }
+
+            // Show the requested page
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            currentPage = pageNumber;
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                showPage(currentPage + 1);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                showPage(currentPage - 1);
+            }
+        }
+
+        function goToPage(pageNumber) {
+            if (pageNumber >= 1 && pageNumber <= totalPages) {
+                showPage(pageNumber);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                nextPage();
+            } else if (event.key === 'ArrowLeft') {
+                prevPage();
+            }
+        });
+    </script>
+</body>
+</html>
